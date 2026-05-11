@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Picante — Experiências Gastronômicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+[data-theme="dark"] {
+  --bg:#0c0a05; --bg-alt:#0f0d07; --card:#181408; --card2:#201a0a;
+  --gold:#c8952e; --gold-bright:#e0b050; --gold-dim:#7a5a18;
+  --gold-border:#2e2508; --gold-pale:#1a1408;
+  --text:#f0e6cc; --text-muted:#8a7650; --text-soft:#b89a60;
+  --nav-bg:rgba(8,6,2,0.97); --shadow:rgba(0,0,0,0.7);
+  --foot-bg:#070502; --foot-link:#6a5a35;
+  --floral-opacity:0.13;
+}
+[data-theme="light"] {
+  --bg:#faf6ee; --bg-alt:#ede6d5; --card:#ffffff; --card2:#f8f2e4;
+  --gold:#9a7018; --gold-bright:#b88a28; --gold-dim:#c8a84a;
+  --gold-border:#d8c898; --gold-pale:#f0e4c0;
+  --text:#181204; --text-muted:#6a5830; --text-soft:#4a3818;
+  --nav-bg:rgba(250,246,238,0.97); --shadow:rgba(0,0,0,0.12);
+  --foot-bg:#14100a; --foot-link:#7a6a45;
+  --floral-opacity:0.09;
+}
+
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Jost',sans-serif;
+  background:var(--bg); color:var(--text);
+  transition:background .4s,color .4s;
+  overflow-x:hidden;
+}
+
+/* ── FLORAL DECORATIONS ── */
+.floral-wrap {
+  position:absolute; pointer-events:none; z-index:0;
+  opacity:var(--floral-opacity);
+}
+.floral-wrap svg { display:block; }
+
+/* ── THEME BTN ── */
+#theme-btn {
+  position:fixed; bottom:88px; right:20px; z-index:3000;
+  display:flex; align-items:center; gap:8px;
+  padding:10px 18px; background:var(--gold);
+  border:none; border-radius:40px;
+  font-family:'Jost',sans-serif; font-size:11px; font-weight:600;
+  letter-spacing:1px; text-transform:uppercase; color:#0c0a05;
+  cursor:pointer; box-shadow:0 6px 24px rgba(0,0,0,.5);
+  transition:background .3s,transform .2s;
+}
+#theme-btn:hover { transform:scale(1.06); background:var(--gold-bright); }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; width:100%; z-index:2000;
+  background:var(--nav-bg); border-bottom:1px solid var(--gold-border);
+  backdrop-filter:blur(14px); transition:background .4s;
+}
+.nav-inner {
+  max-width:1300px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 48px;
+}
+.logo-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px; font-weight:600; color:var(--gold);
+  letter-spacing:4px; text-transform:uppercase; display:block;
+}
+.logo-sub { font-size:8px; letter-spacing:2.8px; text-transform:uppercase; color:var(--text-muted); }
+.nav-links { display:flex; gap:38px; list-style:none; }
+.nav-links a {
+  font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase;
+  color:var(--text-soft); text-decoration:none; font-weight:500; transition:color .2s;
+}
+.nav-links a:hover { color:var(--gold); }
+.btn-nav {
+  background:transparent; border:1px solid var(--gold); color:var(--gold);
+  padding:9px 22px; font-family:'Jost',sans-serif; font-size:10px;
+  letter-spacing:1.8px; text-transform:uppercase; font-weight:600;
+  cursor:pointer; transition:all .3s;
+}
+.btn-nav:hover { background:var(--gold); color:#0c0a05; }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh; padding-top:70px;
+  display:grid; grid-template-columns:1fr 1fr;
+  background:var(--bg); position:relative; overflow:hidden;
+}
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding:80px 60px 80px 80px; position:relative; z-index:1;
+}
+.hero-label {
+  font-size:9.5px; letter-spacing:3.5px; color:var(--gold);
+  text-transform:uppercase; font-weight:500; margin-bottom:26px;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,5vw,70px); line-height:1.05;
+  color:var(--text); font-weight:300; margin-bottom:22px;
+}
+.hero h1 em { color:var(--gold); font-style:italic; }
+.hero-desc {
+  font-size:14px; color:var(--text-muted); line-height:1.85;
+  max-width:360px; font-weight:300; margin-bottom:42px;
+}
+.hero-right { position:relative; overflow:hidden; }
+.hero-right img { width:100%; height:100%; object-fit:cover; display:block; }
+.hero-right::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to right,var(--bg) 0%,transparent 35%);
+  pointer-events:none;
+}
+/* hero floral left bottom */
+.hero-floral-l {
+  position:absolute; bottom:-30px; left:-10px;
+  width:220px; pointer-events:none; z-index:0;
+  opacity:var(--floral-opacity);
+}
+/* hero floral right top */
+.hero-floral-r {
+  position:absolute; top:80px; right:0;
+  width:180px; pointer-events:none; z-index:2;
+  opacity:var(--floral-opacity);
+}
+
+/* ── BUTTONS ── */
+.btn-gold {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold); color:#0c0a05;
+  padding:15px 34px; border:none; cursor:pointer;
+  font-family:'Jost',sans-serif; font-size:11px;
+  letter-spacing:2px; text-transform:uppercase; font-weight:700;
+  text-decoration:none; transition:all .3s;
+}
+.btn-gold:hover { background:var(--gold-bright); transform:translateY(-2px); }
+.btn-outline {
+  display:inline-flex; align-items:center; gap:10px;
+  background:transparent; color:var(--gold);
+  padding:14px 34px; border:1px solid var(--gold); cursor:pointer;
+  font-family:'Jost',sans-serif; font-size:11px;
+  letter-spacing:2px; text-transform:uppercase; font-weight:600;
+  text-decoration:none; transition:all .3s;
+}
+.btn-outline:hover { background:var(--gold); color:#0c0a05; }
+
+/* ── SECTION HEADER ── */
+.sec-head { text-align:center; margin-bottom:64px; }
+.sec-label {
+  display:block; font-size:9.5px; letter-spacing:4px;
+  text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:14px;
+}
+.sec-divider { display:flex; align-items:center; justify-content:center; gap:14px; }
+.sec-divider span { width:44px; height:1px; background:var(--gold-dim); }
+.sec-divider em { color:var(--gold); font-size:9px; font-style:normal; }
+.sec-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3vw,42px); font-weight:400; color:var(--text);
+}
+
+/* ── SERVICES ── */
+.services { padding:100px 48px; background:var(--bg-alt); position:relative; overflow:hidden; }
+.svc-grid {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px; position:relative; z-index:1;
+}
+.svc-card {
+  background:var(--card); border:1px solid var(--gold-border);
+  padding:42px 36px; display:flex; align-items:flex-start; gap:22px; transition:all .35s;
+}
+.svc-card:hover { border-color:var(--gold); transform:translateY(-5px); box-shadow:0 24px 60px var(--shadow); }
+.svc-ico {
+  flex-shrink:0; width:48px; height:48px;
+  border:1px solid var(--gold-border);
+  display:flex; align-items:center; justify-content:center; transition:border-color .3s;
+}
+.svc-card:hover .svc-ico { border-color:var(--gold); }
+.svc-ico svg { width:22px; height:22px; stroke:var(--gold); fill:none; stroke-width:1.4; }
+.svc-card h3 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--text); margin-bottom:8px; font-weight:600; }
+.svc-card p { font-size:13px; color:var(--text-muted); line-height:1.75; font-weight:300; }
+
+/* ── ABOUT ── */
+.about-wrap {
+  max-width:1300px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  padding:100px 48px; gap:80px; align-items:center; position:relative;
+}
+.about-img { position:relative; }
+.about-img img { width:100%; height:480px; object-fit:cover; display:block; }
+.about-img::before {
+  content:''; position:absolute; top:-18px; left:-18px;
+  width:100%; height:100%; border:1px solid var(--gold-border); z-index:-1;
+}
+.about-label { font-size:9.5px; letter-spacing:3.5px; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:18px; display:block; }
+.about-wrap h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,3.5vw,50px); line-height:1.1; color:var(--text); font-weight:400; margin-bottom:24px; }
+.about-wrap h2 em { color:var(--gold); font-style:italic; }
+.about-wrap p { font-size:14px; color:var(--text-muted); line-height:1.9; font-weight:300; margin-bottom:38px; max-width:480px; }
+
+/* ── GALLERY ── */
+.gallery { padding:100px 48px; background:var(--bg-alt); position:relative; overflow:hidden; }
+.gal-grid {
+  max-width:1200px; margin:0 auto 40px;
+  display:grid; grid-template-columns:repeat(6,1fr); gap:8px; position:relative; z-index:1;
+}
+.gal-item { overflow:hidden; aspect-ratio:1; position:relative; cursor:pointer; }
+.gal-item img { width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block; }
+.gal-item:hover img { transform:scale(1.1); }
+.gal-overlay {
+  position:absolute; inset:0; background:rgba(0,0,0,0);
+  display:flex; align-items:center; justify-content:center; transition:background .3s;
+}
+.gal-overlay span { color:var(--gold); font-size:22px; opacity:0; transform:scale(.5); transition:opacity .3s,transform .3s; }
+.gal-item:hover .gal-overlay { background:rgba(0,0,0,.45); }
+.gal-item:hover .gal-overlay span { opacity:1; transform:scale(1); }
+.gal-cta { text-align:center; position:relative; z-index:1; }
+
+/* gallery floral corners */
+.gal-floral-l { position:absolute; left:-20px; bottom:-20px; width:240px; opacity:var(--floral-opacity); pointer-events:none; }
+.gal-floral-r { position:absolute; right:-20px; top:-20px; width:240px; opacity:var(--floral-opacity); pointer-events:none; transform:rotate(180deg); }
+
+/* ── DIFERENCIAIS ── */
+.dif { padding:100px 48px; background:var(--bg); }
+.dif-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:40px; }
+.dif-item { text-align:center; }
+.dif-ico { width:56px; height:56px; margin:0 auto 20px; border:1px solid var(--gold-border); display:flex; align-items:center; justify-content:center; transition:border-color .3s; }
+.dif-item:hover .dif-ico { border-color:var(--gold); }
+.dif-ico svg { width:24px; height:24px; stroke:var(--gold); fill:none; stroke-width:1.4; }
+.dif-item h3 { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--text); margin-bottom:10px; font-weight:600; }
+.dif-item p { font-size:13px; color:var(--text-muted); line-height:1.75; font-weight:300; }
+
+/* ── TESTIMONIALS ── */
+.test { padding:100px 48px; background:var(--bg-alt); position:relative; overflow:hidden; }
+.test-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; position:relative; z-index:1; }
+.test-card { background:var(--card); border:1px solid var(--gold-border); padding:40px 36px; }
+.test-qq { font-family:'Cormorant Garamond',serif; font-size:52px; color:var(--gold); line-height:.7; margin-bottom:18px; opacity:.75; }
+.test-card p { font-size:14px; color:var(--text-muted); line-height:1.85; font-weight:300; margin-bottom:28px; }
+.test-card p strong { color:var(--gold); }
+.test-author { display:flex; align-items:center; gap:14px; }
+.test-av { width:44px; height:44px; border-radius:50%; border:1px solid var(--gold-border); background:var(--gold-pale); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:19px; color:var(--gold); font-weight:600; flex-shrink:0; }
+.test-name { font-size:13px; color:var(--text); font-weight:500; }
+.test-loc { font-size:11px; color:var(--text-muted); font-weight:300; }
+/* test floral corners */
+.test-floral-l { position:absolute; left:-20px; bottom:-30px; width:220px; opacity:var(--floral-opacity); pointer-events:none; }
+.test-floral-r { position:absolute; right:-20px; top:-30px; width:220px; opacity:var(--floral-opacity); pointer-events:none; transform:rotate(180deg); }
+
+/* ── CTA ── */
+.cta-section {
+  padding:100px 48px; text-align:center; background:var(--card);
+  position:relative; overflow:hidden;
+}
+.cta-section::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(200,149,46,.07) 0%,transparent 70%);
+}
+.cta-section h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,4vw,58px); font-weight:300; color:var(--text); line-height:1.2; margin-bottom:10px; position:relative; z-index:1; }
+.cta-section h2 em { color:var(--gold); font-style:italic; }
+.cta-btns { display:flex; gap:16px; justify-content:center; margin-top:42px; position:relative; z-index:1; }
+/* cta floral */
+.cta-floral-l { position:absolute; left:-10px; bottom:-20px; width:260px; opacity:var(--floral-opacity); pointer-events:none; }
+.cta-floral-r { position:absolute; right:-10px; top:-20px; width:260px; opacity:var(--floral-opacity); pointer-events:none; transform:rotate(180deg); }
+
+/* ── FOOTER ── */
+footer { background:var(--foot-bg); border-top:1px solid #1e1808; padding:64px 48px 28px; }
+.foot-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; }
+.foot-brand-name { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--gold); letter-spacing:4px; text-transform:uppercase; display:block; }
+.foot-brand-sub { font-size:8px; letter-spacing:2.8px; text-transform:uppercase; color:#4a3a20; margin-bottom:16px; display:block; }
+.foot-tagline { font-size:13px; color:#4a3a20; line-height:1.8; font-weight:300; }
+.foot-col h4 { font-size:9.5px; letter-spacing:2.8px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; font-weight:500; }
+.foot-col ul { list-style:none; }
+.foot-col ul li { margin-bottom:10px; }
+.foot-col ul li a { font-size:13px; color:var(--foot-link); text-decoration:none; font-weight:300; transition:color .2s; }
+.foot-col ul li a:hover { color:var(--gold); }
+.foot-contact { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:13px; color:var(--foot-link); font-weight:300; }
+.foot-contact svg { width:14px; height:14px; stroke:var(--gold); fill:none; stroke-width:1.5; flex-shrink:0; }
+.socials { display:flex; gap:10px; margin-top:4px; flex-wrap:wrap; }
+.soc-btn { width:38px; height:38px; border:1px solid #2a2008; display:flex; align-items:center; justify-content:center; transition:all .3s; cursor:pointer; text-decoration:none; }
+.soc-btn:hover { border-color:var(--gold); background:var(--gold); }
+.soc-btn svg { width:15px; height:15px; stroke:#5a4a28; fill:none; stroke-width:1.6; transition:stroke .3s; }
+.soc-btn:hover svg { stroke:#0c0a05; }
+.foot-bottom { max-width:1200px; margin:36px auto 0; padding-top:22px; border-top:1px solid #1a1408; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#3a2e18; letter-spacing:.5px; }
+
+/* ── LIGHTBOX ── */
+#lightbox { display:none; position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,.93); align-items:center; justify-content:center; }
+#lightbox.active { display:flex; }
+.lb-inner { max-width:90vw; max-height:90vh; display:flex; flex-direction:column; align-items:center; gap:14px; }
+#lb-img { max-width:85vw; max-height:80vh; object-fit:contain; display:block; border:1px solid var(--gold-border); box-shadow:0 30px 80px rgba(0,0,0,.8); transition:opacity .15s; }
+#lb-caption { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); font-family:'Jost',sans-serif; }
+.lb-close { position:fixed; top:24px; right:30px; background:none; border:1px solid var(--gold-border); color:var(--gold); width:40px; height:40px; font-size:18px; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; }
+.lb-close:hover { background:var(--gold); color:#0c0a05; border-color:var(--gold); }
+.lb-prev,.lb-next { position:fixed; top:50%; transform:translateY(-50%); background:none; border:1px solid var(--gold-border); color:var(--gold); width:44px; height:60px; font-size:28px; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; }
+.lb-prev { left:20px; } .lb-next { right:20px; }
+.lb-prev:hover,.lb-next:hover { background:var(--gold); color:#0c0a05; border-color:var(--gold); }
+
+/* ── GALLERY MODAL ── */
+#gallery-modal { display:none; position:fixed; inset:0; z-index:8000; background:rgba(0,0,0,.88); align-items:flex-start; justify-content:center; overflow-y:auto; padding:40px 20px; }
+#gallery-modal.active { display:flex; }
+.gm-box { background:var(--bg); border:1px solid var(--gold-border); width:100%; max-width:1100px; padding:50px; position:relative; animation:fadeUp .4s ease both; }
+.gm-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:40px; padding-bottom:24px; border-bottom:1px solid var(--gold-border); }
+.gm-close { background:none; border:1px solid var(--gold-border); color:var(--gold); width:40px; height:40px; font-size:16px; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.gm-close:hover { background:var(--gold); color:#0c0a05; border-color:var(--gold); }
+.gm-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.gm-grid .gal-item { aspect-ratio:1; }
+
+/* ── WHATSAPP ── */
+.wa-float { position:fixed; bottom:22px; right:20px; z-index:2000; width:52px; height:52px; border-radius:50%; background:#25d366; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 24px rgba(37,211,102,.45); text-decoration:none; transition:transform .3s; }
+.wa-float:hover { transform:scale(1.1); }
+.wa-float svg { width:27px; height:27px; fill:#fff; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:none} }
+.hero-label { animation:fadeUp .7s .1s ease both; }
+.hero h1 { animation:fadeUp .7s .3s ease both; }
+.hero-desc { animation:fadeUp .7s .5s ease both; }
+.hero .btn-gold { animation:fadeUp .7s .7s ease both; }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
+.reveal.show { opacity:1; transform:none; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:80px 32px; }
+  .svc-grid { grid-template-columns:1fr; }
+  .about-wrap { grid-template-columns:1fr; }
+  .dif-grid { grid-template-columns:repeat(2,1fr); }
+  .test-grid { grid-template-columns:1fr; }
+  .gal-grid { grid-template-columns:repeat(3,1fr); }
+  .gm-grid { grid-template-columns:repeat(2,1fr); }
+  .foot-inner { grid-template-columns:1fr 1fr; gap:40px; }
+  .nav-links { display:none; }
+  .nav-inner { padding:14px 24px; }
+  .gm-box { padding:28px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- THEME BTN -->
+<button id="theme-btn" onclick="toggleTheme()">
+  <span id="t-icon">☀️</span>
+  <span id="t-label">Tema Claro</span>
+</button>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div>
+      <span class="logo-name">Picante</span>
+      <span class="logo-sub">Experiências Gastronômicas</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="btn-nav">Solicitar Orçamento</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <!-- Floral esquerdo inferior -->
+  <div class="hero-floral-l">
+    <svg viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8">
+      <!-- Caule principal -->
+      <path d="M80 350 Q90 280 110 220 Q130 160 150 80" stroke-width="1.2"/>
+      <!-- Galho esquerdo -->
+      <path d="M110 220 Q80 190 50 180"/>
+      <path d="M105 200 Q70 175 40 170"/>
+      <!-- Galho direito -->
+      <path d="M120 240 Q155 210 170 190"/>
+      <path d="M115 260 Q145 240 160 230"/>
+      <!-- Flor grande centro -->
+      <circle cx="150" cy="80" r="4"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(0 150 80)"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(45 150 80)"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(90 150 80)"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(135 150 80)"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(180 150 80)"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(225 150 80)"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(270 150 80)"/>
+      <ellipse cx="150" cy="55" rx="10" ry="18" transform="rotate(315 150 80)"/>
+      <!-- Botão flor topo -->
+      <ellipse cx="130" cy="130" rx="7" ry="12" transform="rotate(-20 130 130)"/>
+      <ellipse cx="125" cy="128" rx="7" ry="12" transform="rotate(-40 125 128)"/>
+      <ellipse cx="135" cy="132" rx="7" ry="12" transform="rotate(5 135 132)"/>
+      <!-- Flor pequena galho esq -->
+      <circle cx="48" cy="172" r="3"/>
+      <ellipse cx="48" cy="156" rx="7" ry="13" transform="rotate(0 48 172)"/>
+      <ellipse cx="48" cy="156" rx="7" ry="13" transform="rotate(60 48 172)"/>
+      <ellipse cx="48" cy="156" rx="7" ry="13" transform="rotate(120 48 172)"/>
+      <ellipse cx="48" cy="156" rx="7" ry="13" transform="rotate(180 48 172)"/>
+      <ellipse cx="48" cy="156" rx="7" ry="13" transform="rotate(240 48 172)"/>
+      <ellipse cx="48" cy="156" rx="7" ry="13" transform="rotate(300 48 172)"/>
+      <!-- Folhas -->
+      <path d="M100 240 Q85 220 70 225 Q88 235 100 240Z"/>
+      <path d="M118 260 Q135 245 148 250 Q133 260 118 260Z"/>
+      <path d="M108 195 Q92 175 80 182 Q95 190 108 195Z"/>
+      <!-- Botões pequenos -->
+      <ellipse cx="170" cy="192" rx="5" ry="9" transform="rotate(30 170 192)"/>
+      <ellipse cx="166" cy="190" rx="5" ry="9" transform="rotate(10 166 190)"/>
+    </svg>
+  </div>
+  <!-- Floral direito superior -->
+  <div class="hero-floral-r">
+    <svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8" style="transform:scaleX(-1)">
+      <path d="M100 0 Q95 60 90 120 Q85 180 80 260" stroke-width="1.2"/>
+      <path d="M90 120 Q120 100 145 95"/>
+      <path d="M85 150 Q115 135 135 132"/>
+      <path d="M88 90 Q60 75 40 72"/>
+      <circle cx="100" cy="0" r="3"/>
+      <ellipse cx="100" cy="-18" rx="8" ry="15" transform="rotate(0 100 0)"/>
+      <ellipse cx="100" cy="-18" rx="8" ry="15" transform="rotate(60 100 0)"/>
+      <ellipse cx="100" cy="-18" rx="8" ry="15" transform="rotate(120 100 0)"/>
+      <ellipse cx="100" cy="-18" rx="8" ry="15" transform="rotate(180 100 0)"/>
+      <ellipse cx="100" cy="-18" rx="8" ry="15" transform="rotate(240 100 0)"/>
+      <ellipse cx="100" cy="-18" rx="8" ry="15" transform="rotate(300 100 0)"/>
+      <circle cx="143" cy="95" r="3"/>
+      <ellipse cx="143" cy="79" rx="6" ry="12" transform="rotate(0 143 95)"/>
+      <ellipse cx="143" cy="79" rx="6" ry="12" transform="rotate(60 143 95)"/>
+      <ellipse cx="143" cy="79" rx="6" ry="12" transform="rotate(120 143 95)"/>
+      <ellipse cx="143" cy="79" rx="6" ry="12" transform="rotate(180 143 95)"/>
+      <ellipse cx="143" cy="79" rx="6" ry="12" transform="rotate(240 143 95)"/>
+      <ellipse cx="143" cy="79" rx="6" ry="12" transform="rotate(300 143 95)"/>
+      <path d="M90 130 Q108 115 120 120 Q106 128 90 130Z"/>
+      <path d="M87 155 Q70 142 62 147 Q75 154 87 155Z"/>
+      <path d="M91 100 Q108 88 116 94 Q103 100 91 100Z"/>
+      <ellipse cx="42" cy="72" rx="5" ry="9" transform="rotate(-20 42 72)"/>
+      <ellipse cx="38" cy="70" rx="5" ry="9" transform="rotate(-40 38 70)"/>
+    </svg>
+  </div>
+
+  <div class="hero-left">
+    <span class="hero-label">Bem-vindo à Picante</span>
+    <h1>Experiências<br><em>Gastronômicas</em><br>Sofisticadas</h1>
+    <p class="hero-desc">Buffet premium e eventos exclusivos em Uberlândia e região.</p>
+    <a href="#contato" class="btn-gold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M11.99 2C6.477 2 2 6.477 2 11.99c0 1.882.535 3.638 1.462 5.127L2 22l5.032-1.432A9.955 9.955 0 0011.99 22C17.523 22 22 17.523 22 11.99S17.523 2 11.99 2z"/></svg>
+      Solicitar Orçamento
+    </a>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=90" alt="Prato sofisticado Picante">
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal" id="servicos">
+  <div class="sec-head">
+    <span class="sec-label">Nossos Serviços</span>
+    <div class="sec-divider"><span></span><em>✦</em><span></span></div>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+      <div><h3>Eventos Corporativos</h3><p>Soluções completas para eventos empresariais com excelência e sofisticação.</p></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+      <div><h3>Eventos Sociais</h3><p>Casamentos, aniversários, formaturas e momentos inesquecíveis.</p></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <div><h3>Buffet Premium</h3><p>Cardápios personalizados com ingredientes selecionados e apresentação impecável.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre" style="background:var(--bg)">
+  <div class="about-wrap reveal">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=900&q=90" alt="Mesa elegante decorada com velas e flores">
+    </div>
+    <div>
+      <span class="about-label">Sobre a Picante</span>
+      <h2>Paixão por criar<br><em>experiências únicas</em></h2>
+      <p>A Picante nasceu do desejo de transformar bons momentos em lembranças inesquecíveis. Unimos gastronomia autoral, atendimento impecável e produção refinada para entregar muito mais do que um evento: entregamos experiências.</p>
+      <a href="#" class="btn-outline">Saiba Mais Sobre Nós</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery reveal" id="galeria">
+  <!-- Flores decorativas galeria -->
+  <svg class="gal-floral-l" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8">
+    <path d="M60 300 Q80 230 100 160 Q120 100 140 20" stroke-width="1.2"/>
+    <path d="M100 160 Q70 135 45 128"/>
+    <path d="M95 185 Q62 165 38 160"/>
+    <path d="M108 135 Q140 112 158 100"/>
+    <circle cx="140" cy="20" r="4"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(0 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(45 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(90 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(135 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(180 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(225 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(270 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(315 140 20)"/>
+    <circle cx="44" cy="126" r="3"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(0 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(60 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(120 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(180 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(240 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(300 44 126)"/>
+    <path d="M98 175 Q80 158 66 164 Q82 170 98 175Z"/>
+    <path d="M110 148 Q128 132 140 138 Q126 146 110 148Z"/>
+    <path d="M97 205 Q78 192 68 198 Q82 204 97 205Z"/>
+    <ellipse cx="158" cy="102" rx="5" ry="10" transform="rotate(20 158 102)"/>
+    <ellipse cx="162" cy="99" rx="5" ry="10" transform="rotate(40 162 99)"/>
+  </svg>
+  <svg class="gal-floral-r" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8">
+    <path d="M60 300 Q80 230 100 160 Q120 100 140 20" stroke-width="1.2"/>
+    <path d="M100 160 Q70 135 45 128"/>
+    <path d="M95 185 Q62 165 38 160"/>
+    <path d="M108 135 Q140 112 158 100"/>
+    <circle cx="140" cy="20" r="4"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(0 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(45 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(90 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(135 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(180 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(225 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(270 140 20)"/>
+    <ellipse cx="140" cy="0" rx="10" ry="18" transform="rotate(315 140 20)"/>
+    <circle cx="44" cy="126" r="3"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(0 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(60 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(120 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(180 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(240 44 126)"/>
+    <ellipse cx="44" cy="110" rx="7" ry="13" transform="rotate(300 44 126)"/>
+    <path d="M98 175 Q80 158 66 164 Q82 170 98 175Z"/>
+    <path d="M110 148 Q128 132 140 138 Q126 146 110 148Z"/>
+  </svg>
+
+  <div class="sec-head" style="position:relative;z-index:1">
+    <span class="sec-label">Galeria</span>
+    <div class="sec-divider"><span></span><em>✦</em><span></span></div>
+  </div>
+  <div class="gal-grid">
+    <div class="gal-item" onclick="openModal(0)">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=85" alt="Prato 1">
+      <div class="gal-overlay"><span>✦</span></div>
+    </div>
+    <div class="gal-item" onclick="openModal(1)">
+      <img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=600&q=85" alt="Mesa 1">
+      <div class="gal-overlay"><span>✦</span></div>
+    </div>
+    <div class="gal-item" onclick="openModal(2)">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=85" alt="Prato 2">
+      <div class="gal-overlay"><span>✦</span></div>
+    </div>
+    <div class="gal-item" onclick="openModal(3)">
+      <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=85" alt="Prato 3">
+      <div class="gal-overlay"><span>✦</span></div>
+    </div>
+    <div class="gal-item" onclick="openModal(4)">
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=85" alt="Prato 4">
+      <div class="gal-overlay"><span>✦</span></div>
+    </div>
+    <div class="gal-item" onclick="openModal(5)">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=85" alt="Prato 5">
+      <div class="gal-overlay"><span>✦</span></div>
+    </div>
+  </div>
+  <div class="gal-cta">
+    <button class="btn-outline" onclick="openGalleryModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Ver Mais Fotos
+    </button>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('active');document.body.style.overflow=''">✕</button>
+  <button class="lb-prev" onclick="changePhoto(-1)">&#8249;</button>
+  <button class="lb-next" onclick="changePhoto(1)">&#8250;</button>
+  <div class="lb-inner">
+    <img id="lb-img" src="" alt="">
+    <p id="lb-caption"></p>
+  </div>
+</div>
+
+<!-- GALERIA COMPLETA MODAL -->
+<div id="gallery-modal" onclick="closeGalleryModal(event)">
+  <div class="gm-box">
+    <div class="gm-header">
+      <div>
+        <span class="sec-label" style="text-align:left;display:block;margin-bottom:4px">Picante</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--text);font-weight:400">Galeria Completa</span>
+      </div>
+      <button class="gm-close" onclick="document.getElementById('gallery-modal').classList.remove('active');document.body.style.overflow=''">✕</button>
+    </div>
+    <div class="gm-grid">
+      <div class="gal-item" onclick="openModalFull(0)"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Prato 1"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(1)"><img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=500&q=80" alt="Mesa 1"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(2)"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Prato 2"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(3)"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80" alt="Prato 3"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(4)"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=80" alt="Prato 4"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(5)"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Prato 5"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(6)"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=80" alt="Prato 6"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(7)"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=500&q=80" alt="Prato 7"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(8)"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500&q=80" alt="Prato 8"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(9)"><img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=500&q=80" alt="Mesa 2"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(10)"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=80" alt="Prato 9"><div class="gal-overlay"><span>✦</span></div></div>
+      <div class="gal-item" onclick="openModalFull(11)"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Prato 10"><div class="gal-overlay"><span>✦</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DIFERENCIAIS -->
+<section class="dif reveal">
+  <div class="sec-head">
+    <span class="sec-label">Nossos Diferenciais</span>
+    <div class="sec-divider"><span></span><em>✦</em><span></span></div>
+  </div>
+  <div class="dif-grid">
+    <div class="dif-item"><div class="dif-ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h3>Atendimento Personalizado</h3><p>Cada cliente é único e cada evento é pensado em cada detalhe.</p></div>
+    <div class="dif-item"><div class="dif-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h3>Qualidade Premium</h3><p>Ingredientes selecionados e preparo com excelência em cada prato.</p></div>
+    <div class="dif-item"><div class="dif-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9"/></svg></div><h3>Apresentação Impecável</h3><p>Beleza e sabor caminham juntos para surpreender seus convidados.</p></div>
+    <div class="dif-item"><div class="dif-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><h3>Experiência Completa</h3><p>Equipe especializada para garantir que tudo saia perfeito.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="test reveal" id="depoimentos">
+  <!-- Flores decorativas depoimentos -->
+  <svg class="test-floral-l" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8">
+    <path d="M50 280 Q70 210 90 140 Q105 90 120 10" stroke-width="1.2"/>
+    <path d="M90 140 Q60 118 38 112"/>
+    <path d="M85 165 Q52 148 30 144"/>
+    <path d="M98 115 Q125 96 142 88"/>
+    <circle cx="120" cy="10" r="4"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(0 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(51 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(102 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(153 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(204 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(255 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(306 120 10)"/>
+    <circle cx="36" cy="110" r="3"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(0 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(60 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(120 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(180 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(240 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(300 36 110)"/>
+    <path d="M88 154 Q70 138 57 143 Q72 150 88 154Z"/>
+    <path d="M100 125 Q118 110 130 116 Q116 124 100 125Z"/>
+  </svg>
+  <svg class="test-floral-r" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8">
+    <path d="M50 280 Q70 210 90 140 Q105 90 120 10" stroke-width="1.2"/>
+    <path d="M90 140 Q60 118 38 112"/>
+    <path d="M85 165 Q52 148 30 144"/>
+    <path d="M98 115 Q125 96 142 88"/>
+    <circle cx="120" cy="10" r="4"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(0 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(51 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(102 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(153 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(204 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(255 120 10)"/>
+    <ellipse cx="120" cy="-8" rx="10" ry="16" transform="rotate(306 120 10)"/>
+    <circle cx="36" cy="110" r="3"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(0 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(60 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(120 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(180 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(240 36 110)"/>
+    <ellipse cx="36" cy="95" rx="7" ry="13" transform="rotate(300 36 110)"/>
+    <path d="M88 154 Q70 138 57 143 Q72 150 88 154Z"/>
+    <path d="M100 125 Q118 110 130 116 Q116 124 100 125Z"/>
+  </svg>
+
+  <div class="sec-head" style="position:relative;z-index:1">
+    <span class="sec-label">Depoimentos</span>
+    <div class="sec-divider"><span></span><em>✦</em><span></span></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card"><div class="test-qq">"</div><p>Perfeito do início ao fim! <strong>Comida deliciosa</strong>, equipe atenciosa e tudo impecável.</p><div class="test-author"><div class="test-av">J</div><div><div class="test-name">Juliana Mendes</div><div class="test-loc">Uberlândia – MG</div></div></div></div>
+    <div class="test-card"><div class="test-qq">"</div><p>A Picante superou todas as nossas expectativas. Nosso evento foi incrível!</p><div class="test-author"><div class="test-av">R</div><div><div class="test-name">Rafael Albuquerque</div><div class="test-loc">Uberlândia – MG</div></div></div></div>
+    <div class="test-card"><div class="test-qq">"</div><p>Profissionalismo e sabor que fazem <strong>toda</strong> a diferença. Recomendo de olhos fechados!</p><div class="test-author"><div class="test-av">C</div><div><div class="test-name">Camila Rocha</div><div class="test-loc">Uberlândia – MG</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="contato">
+  <!-- Flores CTA -->
+  <svg class="cta-floral-l" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8">
+    <path d="M70 320 Q90 250 115 175 Q132 120 155 30" stroke-width="1.2"/>
+    <path d="M115 175 Q82 150 58 142"/>
+    <path d="M108 200 Q72 180 48 176"/>
+    <path d="M125 148 Q158 125 175 112"/>
+    <circle cx="155" cy="30" r="4"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(0 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(45 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(90 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(135 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(180 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(225 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(270 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(315 155 30)"/>
+    <circle cx="56" cy="140" r="3"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(0 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(60 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(120 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(180 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(240 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(300 56 140)"/>
+    <path d="M106 188 Q88 170 74 176 Q90 182 106 188Z"/>
+    <path d="M118 158 Q136 142 148 148 Q134 156 118 158Z"/>
+    <ellipse cx="175" cy="114" rx="5" ry="10" transform="rotate(25 175 114)"/>
+    <ellipse cx="179" cy="111" rx="5" ry="10" transform="rotate(45 179 111)"/>
+  </svg>
+  <svg class="cta-floral-r" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8952e" stroke-width="0.8">
+    <path d="M70 320 Q90 250 115 175 Q132 120 155 30" stroke-width="1.2"/>
+    <path d="M115 175 Q82 150 58 142"/>
+    <path d="M108 200 Q72 180 48 176"/>
+    <path d="M125 148 Q158 125 175 112"/>
+    <circle cx="155" cy="30" r="4"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(0 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(45 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(90 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(135 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(180 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(225 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(270 155 30)"/>
+    <ellipse cx="155" cy="10" rx="10" ry="18" transform="rotate(315 155 30)"/>
+    <circle cx="56" cy="140" r="3"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(0 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(60 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(120 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(180 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(240 56 140)"/>
+    <ellipse cx="56" cy="124" rx="7" ry="13" transform="rotate(300 56 140)"/>
+    <path d="M106 188 Q88 170 74 176 Q90 182 106 188Z"/>
+    <path d="M118 158 Q136 142 148 148 Q134 156 118 158Z"/>
+  </svg>
+
+  <h2>Transforme seu evento em<br><em>uma experiência memorável</em></h2>
+  <div class="cta-btns">
+    <a href="https://wa.me/5534999999999" class="btn-gold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M11.99 2C6.477 2 2 6.477 2 11.99c0 1.882.535 3.638 1.462 5.127L2 22l5.032-1.432A9.955 9.955 0 0011.99 22C17.523 22 22 17.523 22 11.99S17.523 2 11.99 2z"/></svg>
+      Fale Conosco Agora
+    </a>
+    <a href="mailto:contato@picante.com.br" class="btn-outline">Solicitar Orçamento</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <span class="foot-brand-name">Picante</span>
+      <span class="foot-brand-sub">Experiências Gastronômicas</span>
+      <p class="foot-tagline">Gastronomia que encanta.<br>Experiências que ficam.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contato</h4>
+      <div class="foot-contact"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 4.18 2 2 0 015 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>(34) 99999-9999</div>
+      <div class="foot-contact"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contato@picante.com.br</div>
+      <div class="foot-contact"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Uberlândia – MG</div>
+    </div>
+    <div class="foot-col">
+      <h4>Siga-nos</h4>
+      <div class="socials">
+        <!-- Instagram -->
+        <a class="soc-btn" href="#" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- Threads -->
+        <a class="soc-btn" href="#" title="Threads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5a4a28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7.5c-1-2.5-3-4-6-4C8.5 3.5 5 7 5 12s3.5 8.5 8 8.5c4 0 6.5-2.5 6.5-6 0-3-2-5-5-5-2 0-3.5 1.5-3.5 3.5S12.5 16.5 14 17"/>
+            <path d="M14 17c1 0 2-.5 2-2s-1-2-2-2"/>
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a class="soc-btn" href="#" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a class="soc-btn" href="https://wa.me/5534999999999" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M11.99 2C6.477 2 2 6.477 2 11.99c0 1.882.535 3.638 1.462 5.127L2 22l5.032-1.432A9.955 9.955 0 0011.99 22C17.523 22 22 17.523 22 11.99S17.523 2 11.99 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Picante Experiências Gastronômicas. Todos os direitos reservados.</span>
+    <span style="color:#2e2410">✦</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5534999999999" class="wa-float" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M11.99 2C6.477 2 2 6.477 2 11.99c0 1.882.535 3.638 1.462 5.127L2 22l5.032-1.432A9.955 9.955 0 0011.99 22C17.523 22 22 17.523 22 11.99S17.523 2 11.99 2z"/></svg>
+</a>
+
+<script>
+// THEME
+function toggleTheme(){
+  const h=document.documentElement,i=document.getElementById('t-icon'),l=document.getElementById('t-label');
+  const d=h.dataset.theme==='dark';
+  h.dataset.theme=d?'light':'dark';
+  i.textContent=d?'🌙':'☀️'; l.textContent=d?'Tema Escuro':'Tema Claro';
+  localStorage.setItem('picante-theme',h.dataset.theme);
+}
+(function(){
+  const s=localStorage.getItem('picante-theme');
+  if(s&&s!=='dark'){
+    document.documentElement.dataset.theme=s;
+    document.getElementById('t-icon').textContent='🌙';
+    document.getElementById('t-label').textContent='Tema Escuro';
+  }
+})();
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');obs.unobserve(x.target);}}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// PHOTOS
+const mainPhotos=[
+  {src:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=90',caption:'Prato 1'},
+  {src:'https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=1400&q=90',caption:'Mesa 1'},
+  {src:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=90',caption:'Prato 2'},
+  {src:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1400&q=90',caption:'Prato 3'},
+  {src:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1400&q=90',caption:'Prato 4'},
+  {src:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=90',caption:'Prato 5'},
+];
+const fullPhotos=[
+  ...mainPhotos,
+  {src:'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=90',caption:'Prato 6'},
+  {src:'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1400&q=90',caption:'Prato 7'},
+  {src:'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1400&q=90',caption:'Prato 8'},
+  {src:'https://images.unsplash.com/photo-1493770348161-369560ae357d?w=1400&q=90',caption:'Mesa 2'},
+  {src:'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1400&q=90',caption:'Prato 9'},
+  {src:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1400&q=90',caption:'Prato 10'},
+];
+
+let curPhotos=mainPhotos,curIdx=0;
+
+function openModal(i){curPhotos=mainPhotos;curIdx=i;showLB();}
+function openModalFull(i){curPhotos=fullPhotos;curIdx=i;closeGalleryModal(null,true);setTimeout(showLB,200);}
+function showLB(){
+  const img=document.getElementById('lb-img');
+  img.src=curPhotos[curIdx].src;
+  document.getElementById('lb-caption').textContent=curPhotos[curIdx].caption;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(e){
+  if(e&&e.target!==document.getElementById('lightbox'))return;
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow='';
+}
+function changePhoto(d){
+  curIdx=(curIdx+d+curPhotos.length)%curPhotos.length;
+  const img=document.getElementById('lb-img');
+  img.style.opacity='0';
+  setTimeout(()=>{img.src=curPhotos[curIdx].src;document.getElementById('lb-caption').textContent=curPhotos[curIdx].caption;img.style.opacity='1';},150);
+}
+document.getElementById('lb-img').style.transition='opacity .15s';
+
+function openGalleryModal(){document.getElementById('gallery-modal').classList.add('active');document.body.style.overflow='hidden';}
+function closeGalleryModal(e,force){
+  if(!force&&e&&e.target!==document.getElementById('gallery-modal'))return;
+  document.getElementById('gallery-modal').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+document.addEventListener('keydown',e=>{
+  const lb=document.getElementById('lightbox');
+  if(!lb.classList.contains('active'))return;
+  if(e.key==='ArrowRight')changePhoto(1);
+  if(e.key==='ArrowLeft')changePhoto(-1);
+  if(e.key==='Escape'){lb.classList.remove('active');document.body.style.overflow='';}
+});
+</script>
+</body>
+</html>
